@@ -1,0 +1,23 @@
+# Core
+pandas
+numpy
+openpyxl
+
+# Models
+statsmodels          # ARIMA/SARIMA
+prophet              # Facebook Prophet
+xgboost
+scikit-learn
+tensorflow           # LSTM
+
+# API
+fastapi
+uvicorn[standard]
+pydantic
+
+# Utilities
+joblib               # model serialization
+matplotlib
+seaborn
+holidays             # holiday flag feature
+python-dotenv
