@@ -6,7 +6,7 @@ RAW_DATA_PATH = Path("data/sales_data.xlsx")
 
 def load_data(path: Path = RAW_DATA_PATH) -> pd.DataFrame:
     print(f"[INFO] Loading data from {path}...")
-    df = pd.read_excel(path)
+    df = pd.read_excel(path, engine="openpyxl")
 
     # ── 1. Standardise column names ──────────────────────────────────────────
     df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
@@ -40,9 +40,9 @@ def clean_data(df: pd.DataFrame) -> pd.DataFrame:
         print(f"[WARN] {missing_before} missing 'total' values — filling via forward fill then median")
         df = df.sort_values(["state", "category", "date"])
         df["total"] = (
-            df.groupby(["state", "category"])["total"]
-            .transform(lambda x: x.fillna(method="ffill").fillna(x.median()))
-        )
+    df.groupby(["state", "category"])["total"]
+    .transform(lambda x: x.ffill().fillna(x.median()))
+)
 
     # ── 6. Fill missing dates per state+category (create continuous timeline) ─
     df = fill_missing_dates(df)
